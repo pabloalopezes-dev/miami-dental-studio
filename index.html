@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Miami Dental Studio | Odontología Estética & Triaje Inteligente</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-primary: #090d16;
+      --bg-secondary: #0f172a;
+      --glass-bg: rgba(15, 23, 42, 0.72);
+      --glass-border: rgba(255, 255, 255, 0.08);
+      --accent-cyan: #06b6d4;
+      --accent-teal: #14b8a6;
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
+      --radius-lg: 18px;
+      --font-main: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: radial-gradient(circle at top right, #111c33, var(--bg-primary) 55%);
+      color: var(--text-primary);
+      font-family: var(--font-main);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    header {
+      padding: 24px 0;
+      border-bottom: 1px solid var(--glass-border);
+      backdrop-filter: blur(12px);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(9, 13, 22, 0.85);
+    }
+
+    .header-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .brand {
+      font-size: 1.3rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--accent-cyan);
+      display: inline-block;
+      box-shadow: 0 0 12px var(--accent-cyan);
+    }
+
+    .glass-card {
+      background: var(--glass-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      transition: all 0.3s ease;
+    }
+
+    .glass-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(6, 182, 212, 0.45);
+      box-shadow: 0 14px 36px rgba(6, 182, 212, 0.14);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent-cyan), var(--accent-teal));
+      color: #090d16;
+      font-weight: 700;
+      font-size: 0.95rem;
+      border: none;
+      border-radius: 12px;
+      padding: 14px 24px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-decoration: none;
+    }
+
+    .btn-primary:hover {
+      filter: brightness(1.08);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 26px rgba(6, 182, 212, 0.32);
+    }
+
+    .hero {
+      padding: 76px 0 56px;
+      text-align: center;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 16px;
+      border-radius: 999px;
+      background: rgba(6, 182, 212, 0.12);
+      border: 1px solid rgba(6, 182, 212, 0.25);
+      color: var(--accent-cyan);
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 24px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.1rem, 4.5vw, 3.5rem);
+      font-weight: 800;
+      max-width: 840px;
+      margin: 0 auto 20px;
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+    }
+
+    .hero p {
+      color: var(--text-secondary);
+      max-width: 650px;
+      margin: 0 auto 36px;
+      font-size: 1.1rem;
+    }
+
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 18px;
+      max-width: 860px;
+      margin: 44px auto 0;
+    }
+
+    .metric-box {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--glass-border);
+      border-radius: 14px;
+      padding: 18px;
+    }
+
+    .metric-box strong {
+      display: block;
+      font-size: 1.35rem;
+      color: var(--accent-cyan);
+      margin-bottom: 4px;
+    }
+
+    .metric-box span {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+    }
+
+    .section-title {
+      font-size: 1.75rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .section-sub {
+      color: var(--text-secondary);
+      margin-bottom: 32px;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 24px;
+    }
+
+    .service-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .service-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .service-price {
+      color: var(--accent-teal);
+      font-weight: 700;
+      font-size: 1.05rem;
+    }
+
+    .service-duration {
+      background: rgba(255, 255, 255, 0.06);
+      padding: 4px 10px;
+      border-radius: 8px;
+      color: var(--text-secondary);
+      font-size: 0.82rem;
+    }
+
+    .cal-section {
+      padding: 72px 0;
+    }
+
+    .cal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .tab-group {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      padding: 9px 16px;
+      border-radius: 10px;
+      border: 1px solid var(--glass-border);
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--text-primary);
+      cursor: pointer;
+      font-size: 0.88rem;
+      font-weight: 500;
+      transition: all 0.25s ease;
+    }
+
+    .tab-btn.active {
+      border-color: var(--accent-cyan);
+      background: rgba(6, 182, 212, 0.16);
+      color: var(--accent-cyan);
+      font-weight: 600;
+    }
+
+    .cal-embed-wrapper {
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--glass-border);
+      background: #0b1120;
+      min-height: 670px;
+    }
+
+    footer {
+      padding: 36px 0 56px;
+      border-top: 1px solid var(--glass-border);
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    /* Botón y Panel Flotante Demo B2B */
+    .demo-fab {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 50;
+      background: #1e293b;
+      color: #f8fafc;
+      border: 1px solid rgba(6, 182, 212, 0.5);
+      padding: 11px 16px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45);
+      transition: all 0.25s ease;
+    }
+
+    .demo-fab:hover {
+      background: #0f172a;
+      border-color: var(--accent-cyan);
+    }
+
+    .demo-drawer {
+      position: fixed;
+      bottom: 70px;
+      right: 20px;
+      width: 310px;
+      z-index: 50;
+      background: #0f172a;
+      border: 1px solid rgba(6, 182, 212, 0.4);
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.6);
+      display: none;
+    }
+
+    .demo-drawer.open {
+      display: block;
+    }
+
+    .demo-drawer label {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      margin-bottom: 6px;
+      margin-top: 12px;
+    }
+
+    .demo-drawer input[type="text"],
+    .demo-drawer input[type="color"] {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--glass-border);
+      background: #090d16;
+      color: #fff;
+      font-size: 0.88rem;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container header-inner">
+      <div class="brand">
+        <span class="brand-dot"></span>
+        <span id="brand-name">Miami Dental Studio</span>
+      </div>
+      <a href="#agendar" class="btn-primary">Agendar Cita Ahora</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero container">
+      <div class="badge" id="hero-badge">Odontología Estética & Triaje Clínico Inteligente</div>
+      <h1 id="hero-title">Tu sonrisa diseñada con precisión digital y atención inmediata</h1>
+      <p id="hero-subtitle">Agenda tu valoración en segundos. Nuestro sistema clínico analiza tus síntomas antes de tu llegada para preparar un protocolo personalizado.</p>
+      <a href="#agendar" class="btn-primary">Reservar Consulta en Línea →</a>
+
+      <div class="metrics-grid">
+        <div class="metric-box">
+          <strong>&lt; 30 seg</strong>
+          <span>Confirmación y preparación clínica por IA</span>
+        </div>
+        <div class="metric-box">
+          <strong>100% Digital</strong>
+          <span>Escaneo intraoral y protocolo sin dolor</span>
+        </div>
+        <div class="metric-box">
+          <strong>Brickell, FL</strong>
+          <span>Atención personalizada sin salas de espera</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="container" style="padding-top: 24px;">
+      <h2 class="section-title">Especialidades Clínicas</h2>
+      <p class="section-sub">Selecciona el tratamiento que necesitas para visualizar los horarios disponibles en tiempo real.</p>
+      <div class="services-grid" id="services-container"></div>
+    </section>
+
+    <section id="agendar" class="cal-section container">
+      <div class="glass-card">
+        <div class="cal-header">
+          <div>
+            <h2 style="font-size: 1.5rem; font-weight: 700;">Reserva tu Consulta en Tiempo Real</h2>
+            <p style="color: var(--text-secondary); font-size: 0.92rem;">Al confirmar, recibirás tus indicaciones médicas personalizadas directamente en tu correo.</p>
+          </div>
+          <div class="tab-group" id="tabs-container"></div>
+        </div>
+
+        <div class="cal-embed-wrapper">
+          <iframe
+            id="cal-iframe"
+            src="https://cal.com/miamistudio/limpieza-dental?embed=true&theme=dark"
+            width="100%"
+            height="670"
+            frameborder="0"
+            title="Calendario de Citas"
+          ></iframe>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span id="footer-address">Miami Dental Studio · 1200 Brickell Ave, Suite 400, Miami, FL</span>
+      <span>Lunes a Sábado · 8:00 AM – 6:00 PM</span>
+    </div>
+  </footer>
+
+  <!-- Panel oculto para personalizar en vivo frente a prospectos B2B -->
+  <button class="demo-fab" type="button" onclick="toggleDemoDrawer()">Personalizar Demo B2B</button>
+  <div class="demo-drawer" id="demo-drawer">
+    <strong style="font-size: 0.92rem; color: var(--accent-cyan);">Modo Agencia B2B</strong>
+    <p style="font-size: 0.78rem; color: var(--text-secondary); margin-top: 4px;">Adapta la marca en vivo durante una llamada de ventas.</p>
+    <label for="input-clinic">Nombre de la Clínica Prospecto</label>
+    <input type="text" id="input-clinic" value="Miami Dental Studio" oninput="updateBrand(this.value)" />
+    <label for="input-color">Color Principal de Marca</label>
+    <input type="color" id="input-color" value="#06b6d4" oninput="updateColor(this.value)" />
+  </div>
+
+  <script>
+    const CLINICA_DATA = {
+      nombre: "Miami Dental Studio",
+      direccion: "1200 Brickell Ave, Suite 400, Miami, FL",
+      servicios: [
+        {
+          id: "limpieza",
+          tabLabel: "Limpieza & Evaluación",
+          titulo: "Evaluación Integral y Profilaxis",
+          precio: "$120 USD",
+          duracion: "45 min",
+          calLink: "miamistudio/limpieza-dental",
+          descripcion: "Diagnóstico con cámara intraoral, detección temprana de caries, remoción ultrasónica y pulido clínico."
+        },
+        {
+          id: "blanqueamiento",
+          tabLabel: "Blanqueamiento LED",
+          titulo: "Blanqueamiento Dental Clínico LED",
+          precio: "$350 USD",
+          duracion: "60 min",
+          calLink: "miamistudio/blanqueamiento-dental",
+          descripcion: "Aclaramiento profesional de hasta 4 tonos en una sola sesión con protocolo desensibilizante incluido."
+        },
+        {
+          id: "urgencia",
+          tabLabel: "Urgencia / Dolor",
+          titulo: "Consulta de Urgencia o Dolor",
+          precio: "$90 USD",
+          duracion: "30 min",
+          calLink: "miamistudio/urgencia-dental",
+          descripcion: "Atención prioritaria para dolor agudo, fracturas o inflamación con radiografía digital y alivio inmediato."
+        }
+      ]
+    };
+
+    let activeLink = CLINICA_DATA.servicios[0].calLink;
+
+    function renderApp() {
+      const servicesEl = document.getElementById("services-container");
+      const tabsEl = document.getElementById("tabs-container");
+
+      servicesEl.innerHTML = CLINICA_DATA.servicios.map(srv => `
+        <article class="glass-card service-card">
+          <div>
+            <div class="service-meta">
+              <span class="service-price">${srv.precio}</span>
+              <span class="service-duration">${srv.duracion}</span>
+            </div>
+            <h3 style="font-size: 1.2rem; margin-bottom: 10px;">${srv.titulo}</h3>
+            <p style="color: var(--text-secondary); font-size: 0.94rem;">${srv.descripcion}</p>
+          </div>
+          <button type="button" class="btn-primary" onclick="selectService('${srv.calLink}', true)">
+            Seleccionar Horario →
+          </button>
+        </article>
+      `).join("");
+
+      tabsEl.innerHTML = CLINICA_DATA.servicios.map(srv => `
+        <button
+          type="button"
+          class="tab-btn ${srv.calLink === activeLink ? 'active' : ''}"
+          onclick="selectService('${srv.calLink}', false)"
+        >
+          ${srv.tabLabel}
+        </button>
+      `).join("");
+    }
+
+    function selectService(calLink, shouldScroll) {
+      activeLink = calLink;
+      document.getElementById("cal-iframe").src = `https://cal.com/${calLink}?embed=true&theme=dark`;
+      renderApp();
+      if (shouldScroll) {
+        document.getElementById("agendar").scrollIntoView({ behavior: "smooth" });
+      }
+    }
+
+    function toggleDemoDrawer() {
+      document.getElementById("demo-drawer").classList.toggle("open");
+    }
+
+    function updateBrand(newName) {
+      const clean = newName.trim() || "Miami Dental Studio";
+      document.getElementById("brand-name").textContent = clean;
+      document.getElementById("footer-address").textContent = `${clean} · ${CLINICA_DATA.direccion}`;
+      document.title = `${clean} | Odontología Estética & Triaje Inteligente`;
+    }
+
+    function updateColor(hex) {
+      document.documentElement.style.setProperty("--accent-cyan", hex);
+    }
+
+    renderApp();
+  </script>
+</body>
+</html>
